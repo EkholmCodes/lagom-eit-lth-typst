@@ -46,4 +46,4 @@
 #let lu-grey = color.spot("PANTONE BLACK 7 C", rgb(77, 76, 68)).tint(100%) //cmyk(0%, 0%, 15%, 85%)
 #let lu-light-brown = color.spot("PANTONE 7527 C", rgb(214, 210, 196)).tint(100%) //cmyk(3%, 4%, 14%, 8%)
 #let colour-main = black
-#let colour-secondary = lu-grey
+#let colour-secondary = black
