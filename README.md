@@ -18,6 +18,10 @@ It contains one template file which has four functions to call upon for the diff
 
 which all are available from startup as distinct documents.
 
+## Not writing at EIT?
+
+In reality there's nothing stopping the writer from using this template at a different institution or faculty. The faculty (LTH) and the department (e.g EIT) is written as variables in the source file.
+
 ## Usage
 
 ### To start
@@ -32,7 +36,7 @@ typst compile thesis.typ
 
 ### Package structure
 
-The only thing present when initializing the project is the metadata and the three documents to be rendered, most notably the thesis and the popular science summary. These are filled out and can be previewed immidately, and contains enough information and examples to get started writing on ones own.
+The only thing present when initializing the project is the metadata and the three documents to be rendered, most notably the thesis and the popular science summary. These are filled out and can be previewed, immediately and contains enough information and examples to get started writing on ones own.
 
 ### Metadata
 

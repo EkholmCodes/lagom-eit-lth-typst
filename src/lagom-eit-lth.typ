@@ -675,7 +675,6 @@
       examiner.name)
   }
   set text(font: font-secondary, lang: lang)
-  set figure(supplement: [Fig])
 
   body 
 

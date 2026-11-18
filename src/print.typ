@@ -24,8 +24,8 @@
     dy: 17mm, dx: 13mm,
     image("../assets/LU-sigill.webp", width: 50%))
   )[
-    #set par(justify: true, leading: 0.7em)
-    #set text(font: font-secondary, size: size-secondary, fill: lu-bronze, weight: "bold", hyphenate: false)
+    #set par(justify: true, leading: 0.8em)
+    #set text(font: font-secondary, size: size-secondary, fill: lu-bronze, weight: "semibold", hyphenate: false)
     #place(
       right + top,
       dy: (1/7)*100%,
@@ -40,7 +40,7 @@
           grid(
             rows: 3,
             gutter: 1.5em,
-            text(font: font-main, weight: "semibold", size: size-heading, title),
+            text(font: font-main, size: size-heading, title),
             line(length: 100%, stroke: (paint: lu-bronze)),
             upper()[
               #text(authors.map(author => author.name).join(", ", last: " & ")) \
