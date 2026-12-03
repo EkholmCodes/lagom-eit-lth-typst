@@ -554,32 +554,6 @@
     )
   )
 
-  // Prints information about the degree project
-  let information() = {
-    let student-label = ""
-    let civic-number-label = ""
-    if authors.map(author => author.name).len() > 1 {student-label = "student-plural"} else {student-label = "student-singular"}
-    if authors.map(author => author.civic-number).len() > 1 {civic-number-label = "civic-number-plural"} else {civic-number-label = "civic-number-singular"}
-    
-    block(stroke: (left: (thickness: 1pt)), outset: 2mm)[
-      #set par(leading: 0.75em)
-      #language-fields.at(lang).at(student-label): #authors.map(author => author.name).join(", ", last: language-fields.at(lang).at("and-label")) 
-      #linebreak()
-      #language-fields.at(lang).at(civic-number-label): #authors.map(author => author.civic-number).join(", ", last: language-fields.at(lang).at("and-label")) #linebreak()
-      #language-fields.at(lang).at("email"): #authors.map(author => author.email).join(",", last: language-fields.at(lang).at("and-label"))
-      #linebreak()
-      #language-fields.at(lang).at("academic-supervisor"): #academic-supervisor.name, #link("mailto:" + academic-supervisor.email )
-      #linebreak()
-      #language-fields.at(lang).at("examiner"): #examiner.name, #link("mailto:" + examiner.email)
-      #linebreak()
-      #language-fields.at(lang).at("project-start"): #start-date.display()
-      #linebreak()
-      #language-fields.at(lang).at("project-end"): #end-date.display()
-      #linebreak()
-      #language-fields.at(lang).at("course-code"): #course-code
-    ]
-  }
-
   // Area used for signing the document
   let signing() = {
     language-fields.at(lang).at("signing-line") + ":"
@@ -593,36 +567,78 @@
       examiner.name)
   }
   set heading(numbering: "1. ")
+  show heading.where(level: 1): set block(below: 1em)
   show heading: set text(font: font-main)
   set text(font: font-secondary, lang: lang)
-  set figure(supplement: [Fig])
   set page(numbering: "1/1")
 
   set document(
     author: authors.map(author => author.name),
     title: tentative-title,
   )
-  
-  //Title page
+  show title: set text(
+        size: size-heading,
+        weight: "medium",
+        hyphenate: false
+  )
+
   page(numbering: none)[
-    #set text(font: font-main, size: size-sub-sub-heading)
-    #set align(horizon + center)
-    #show title: set text(size: size-heading + 2pt)
-    #place(top + left, image("../assets/LU-RGB-ENG.png", width: 3cm))
-    #block(height: 40%,
-      grid(columns: 1, rows: auto, row-gutter: 1fr,
-        title(),
-        text(size: size-sub-heading, language-fields.at(lang).at("subtitle-phrase")),
-        [#language-fields.at(lang).at("by-phrase") \
-        #stack(dir: ltr, spacing: 2em, ..authors.map(author => author.name))],
-        language-fields.at(lang).at("department-phrase"),
-        text(size: size-sub-heading, str(start-date.year()))
+
+    #set text(font: font-main)
+
+    #align(top + left, image("../assets/LU-RGB-ENG.png", width: 3.5cm))
+
+    #v(2.8cm)
+
+    #block(width: 70%)[
+      #title() \
+      #text(size: size-sub-sub-heading, language-fields.at(lang).at("subtitle-phrase"))
+    ]
+
+    #v(1.2cm)
+
+    #line(length: 3.5cm, stroke: 1pt + lu-bronze)
+
+    #v(1cm)
+
+    #text(size: size-sub-sub-heading, weight: "medium")[
+      #authors.map(author => author.name).join(", ", last: " " + language-fields.at(lang).at("and-label") + " ")
+    ]
+    #v(1cm)
+    #text(size: size-main, fill: colour-secondary)[
+      #language-fields.at(lang).at("department-phrase") #str(start-date.year())
+    ]
+    #align(
+      bottom,
+      block(inset: 1em, stroke: (left: 1.5pt + lu-bronze))[
+          #let student-label = if authors.len() > 1 { "student-plural" } else { "student-singular" }
+          #let civic-number-label = if authors.len() > 1 { "civic-number-plural" } else { "civic-number-singular" }
+
+          #set align(top)
+          #set text(font: font-secondary, size: size-main)
+          #set par(leading: 0.7em)
+        #grid(columns: 2, column-gutter: 2em, 
+          block()[ 
+            *#language-fields.at(lang).at(student-label):* \
+            #authors.map(a => a.name).join(", ", last: language-fields.at(lang).at("and-label")) \
+            *#language-fields.at(lang).at(civic-number-label):* \ #authors.map(a => a.civic-number).join(", ", last: language-fields.at(lang).at("and-label")) \
+            *#language-fields.at(lang).at("email"):* \ #authors.map(a => a.email).join(", ", last: language-fields.at(lang).at("and-label"))
+          ],
+          block()[
+            *#language-fields.at(lang).at("academic-supervisor"):* #academic-supervisor.name \
+            #link("mailto:" + academic-supervisor.email) \
+            *#language-fields.at(lang).at("examiner"):* #examiner.name \
+            #link("mailto:" + examiner.email) \
+            #v(0.4em)
+            *#language-fields.at(lang).at("course-code"):* #course-code \
+            *#language-fields.at(lang).at("project-start"):* #start-date.display() \ *#language-fields.at(lang).at("project-end"):* #end-date.display()
+          ]
+        ) 
+      ]
       )
-    )
-  ]
+    ]
 
   counter(page).update(1)
-  block(below: 3em, information())
   
   body
   
