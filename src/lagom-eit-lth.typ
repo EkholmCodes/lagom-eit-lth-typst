@@ -690,6 +690,9 @@
       academic-supervisor.name,
       examiner.name)
   }
+
+  show heading.where(level: 1): set block(below: 1em)
+  show heading: set text(font: font-main)
   set text(font: font-secondary, lang: lang)
 
   body 

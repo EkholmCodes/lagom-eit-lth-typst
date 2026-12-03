@@ -52,17 +52,17 @@
 #let project-plan = (
   tasks: (
     (
-      name: "Some main task",
-      start: "2026-01-01",
-      end: "2026-01-16"
+      name: "Task 1",
+      start: "2026-01-18",
+      end: "2026-02-20"
     ),
     (
-      name: "Task 1",
+      name: "Task 2",
       subtasks: (
         (
-          name: "hello",
-          start: "2026-01-16",
-          end: "2026-02-03",
+          name: "Task 2.1",
+          start: "2026-02-21",
+          end: "2026-03-20",
         ),
       ),
     ),
@@ -70,31 +70,24 @@
       name: "Task 3",
       subtasks: (
         (
-          name: "hello",
-          start: "2026-02-17",
-          end: "2026-03-20",
-        ),
-      ),
-    ),
-        (
-      name: "Task 4",
-      subtasks: (
-        (
-          name: "hello",
+          name: "Task 3.1",
           start: "2026-03-21",
           end: "2026-04-20",
         ),
       ),
     ),
+    (
+      name: "Task 4",
+      start: "2026-04-21",
+      end: "2026-05-20",
+    ), (
+      name: "Task 5",
+      start: "2026-05-21",
+      end: "2026-06-05",
+    )
   ),
 )
 
-#figure(rect(inset: 1em)[
-  #set align(left)
-  
-], caption: [The project plan for the thesis work.]) <fig:project-plan>
-
-// And render
-#figure(gantt(project-plan), caption: [A Gantt chart over the project plan from @fig:project-plan.])
+#figure(gantt(project-plan), caption: [A Gantt chart over the project plan.])
   
 ]
