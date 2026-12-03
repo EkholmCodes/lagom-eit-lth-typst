@@ -30,10 +30,12 @@
 
 //---------------------------------------------|  FONTS  |---------------------------------------------//
 
-// Serif font
-#let font-main = "EB Garamond"
+// Serif fonts
+#let lu-font-main = "EB Garamond" // (Adobe Garamond Pro)
+#let font-main = lu-font-main
 // Sans-serif font
-#let font-secondary = "Lato"
+#let lu-font-secondary = "Lato" // (Frutiger LT Std)
+#let font-secondary = lu-font-secondary
 #let font-chapter-nbr = font-main
 #let font-code = "Source Code Pro"
 #let font-math = "Libertinus Math"
