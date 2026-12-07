@@ -642,7 +642,7 @@
   
   body
   
-  block(above: 2cm, signing())
+  block(above: 2cm, breakable: false, signing())
 }
 
 //---------------------------------------------|  PROJECT PLAN  |---------------------------------------------//
@@ -697,5 +697,5 @@
 
   body 
 
-  block(above: 2cm, signing())
+  block(above: 2cm, breakable: false, signing())
 }
