@@ -24,7 +24,7 @@
     dy: 17mm, dx: 13mm,
     image("../assets/LU-sigill.webp", width: 50%))
   )[
-    #set par(justify: true, leading: 0.8em)
+    #set par(justify: false, leading: 0.8em)
     #set text(font: font-secondary, size: size-secondary, fill: lu-bronze, weight: "semibold", hyphenate: false)
     #place(
       right + top,
